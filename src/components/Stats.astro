@@ -1,0 +1,25 @@
+---
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+const stats = [
+  ['20+', 'Years in business'],
+  ['60+', 'Years of combined experience'],
+  ['1,000+', 'Satisfied clients'],
+];
+---
+<section class:list={[dark ? 'bg-navy text-white' : 'bg-white', 'py-14']}>
+  <div class="wrap grid gap-10 md:grid-cols-[1fr_2fr] md:items-center">
+    <div>
+      <p class="eyebrow">Trusted in Tennessee</p>
+      <h2 class:list={['mt-3 font-serif text-3xl md:text-4xl', dark && 'text-white']}>Trusted by 1,000+ clients in TN</h2>
+    </div>
+    <dl class="grid grid-cols-3 divide-x divide-current/10">
+      {stats.map(([n, l]) => (
+        <div class="px-4 text-center first:pl-0 md:px-8">
+          <dt class:list={['font-serif text-4xl md:text-6xl', dark ? 'text-white' : 'text-navy']}>{n}</dt>
+          <dd class:list={['mt-2 text-xs uppercase tracking-wider md:text-sm', dark ? 'text-white/70' : 'text-mute']}>{l}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

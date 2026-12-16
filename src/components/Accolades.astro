@@ -1,0 +1,16 @@
+---
+import { ACCOLADES } from '../lib/site';
+---
+<section class="border-y border-black/5 bg-white py-12">
+  <div class="wrap grid items-center gap-8 md:grid-cols-[220px_1fr]">
+    <p class="eyebrow">Recognition</p>
+    <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
+      {ACCOLADES.map((a) => (
+        <a href={a.href} class="group flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <img src={a.img} alt={a.alt} class="h-16 w-16 shrink-0 object-contain grayscale transition group-hover:grayscale-0" loading="lazy" />
+          <span class="text-[13px] font-medium leading-snug text-mute group-hover:text-navy">{a.title}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

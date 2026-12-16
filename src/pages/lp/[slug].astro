@@ -1,0 +1,207 @@
+---
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { LANDINGS, type Landing } from '../../lib/lp';
+import { SITE, TESTIMONIALS, DISCLAIMER, attorney, shortName, faqsInArea, excerpt } from '../../lib/site';
+
+export function getStaticPaths() {
+  return LANDINGS.map((l) => ({ params: { slug: l.slug }, props: { l } }));
+}
+const { l } = Astro.props as { l: Landing };
+const attys = l.attorneys.map(attorney).filter(Boolean) as any[];
+const faqs = l.faqArea ? faqsInArea(l.faqArea).slice(0, 6) : [];
+const trust = [
+  { big: '20+', small: 'Years in Business' },
+  { big: '1,000+', small: 'Satisfied Clients' },
+  { big: 'Inc. 5000', small: '2025 Honoree' },
+  { big: '2025', small: 'Quality Business Award' },
+];
+---
+<Base title={l.seoTitle} description={l.sub} noindex bare image={l.heroImage.src}>
+  <!-- LP header: logo + call only -->
+  <header class="sticky top-0 z-40 bg-navy shadow-md">
+    <div class="container-dr flex h-[76px] items-center justify-between">
+      <span class="bg-white p-1"><img src={SITE.logo} alt="Douglass & Runger, PLLC" class="h-[60px] w-auto" /></span>
+      <a href={SITE.phoneHref} class="flex items-center gap-3 text-white" data-track="call-header">
+        <span class="hidden text-right text-xs leading-tight text-white/80 sm:block">Speak with our team<br />Mon–Fri 9–5</span>
+        <span class="btn px-5 py-2.5 text-base">📞 {SITE.phone}</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero + form -->
+  <section class="relative overflow-hidden bg-mist">
+    <div class="container-dr grid gap-10 py-12 lg:grid-cols-[1.1fr_1fr] lg:py-16">
+      <div>
+        <p class="eyebrow">{l.eyebrow}</p>
+        <h1 class="mt-3 font-serif text-4xl leading-tight md:text-5xl">{l.headline}</h1>
+        <p class="mt-5 text-lg">{l.sub}</p>
+        <ul class="mt-6 space-y-3">
+          {l.bullets.map((b) => (
+            <li class="flex items-start gap-3 text-lg"><span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-royal text-sm text-white">✓</span>{b}</li>
+          ))}
+        </ul>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href={SITE.phoneHref} class="btn text-lg" data-track="call-hero">Call {SITE.phone}</a>
+          <span class="text-sm text-gray-600">Bartlett office serving Memphis &amp; Shelby County</span>
+        </div>
+      </div>
+      <div id="form" class="scroll-mt-24 card rounded-3xl p-6 md:p-8">
+        <p class="font-serif text-3xl text-navy">Request Your Case Evaluation</p>
+        <p class="mb-5 mt-1 text-sm text-gray-600">Tell us a little about your situation. A member of our team will follow up with you shortly.</p>
+        <LeadForm source={`lp-${l.slug}`} area={l.formArea} button="Request My Case Evaluation" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust bar -->
+  <section class="bg-royal">
+    <div class="container-dr grid grid-cols-2 gap-6 py-8 text-center text-white md:grid-cols-4">
+      {trust.map((t) => <div><p class="text-3xl font-semibold">{t.big}</p><p class="text-sm text-white/85">{t.small}</p></div>)}
+    </div>
+  </section>
+
+  <!-- Pains -->
+  <section class="py-16">
+    <div class="container-dr">
+      <h2 class="section-title">{l.painsTitle}</h2>
+      <div class="mt-10 grid gap-8 md:grid-cols-3">
+        {l.pains.map((p) => (
+          <div class="border-t-4 border-royal card p-6">
+            <h3 class="text-lg font-semibold">{p.title}</h3>
+            <p class="mt-3">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="bg-navy py-16 text-white">
+    <div class="container-dr">
+      <h2 class="text-center font-serif text-4xl text-white md:text-5xl">How we can help</h2>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {l.services.map((s) => (
+          <div class="rounded-2xl border border-white/15 p-6">
+            <h3 class="text-lg font-semibold text-white">{s.title}</h3>
+            <p class="mt-2 text-white/80">{s.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-10 text-center"><a href="#form" class="btn text-lg">Get Started Today</a></div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="py-16">
+    <div class="container-dr grid items-center gap-12 lg:grid-cols-2">
+      <img src={l.heroImage.src} alt={l.heroImage.alt} class="w-full rounded-[2rem] object-cover shadow-xl" loading="lazy" />
+      <div>
+        <h2 class="font-serif text-4xl">Why clients choose Douglass &amp; Runger</h2>
+        <p class="mt-4 text-lg">Behind every legal matter is a deeply personal story. Clients come to us for <strong>reassurance, guidance, and a clear path forward.</strong></p>
+        <div class="mt-6 space-y-5">
+          {l.why.map((w) => (
+            <div class="flex gap-4">
+              <span class="mt-1 h-3 w-3 shrink-0 bg-royal"></span>
+              <div><h3 class="font-semibold">{w.title}</h3><p class="mt-1">{w.text}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="bg-mist py-16">
+    <div class="container-dr">
+      <h2 class="section-title">What happens next</h2>
+      <ol class="mt-10 grid gap-8 md:grid-cols-3">
+        {l.steps.map((s, i) => (
+          <li class="card p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-navy font-serif text-2xl text-white">{i + 1}</span>
+            <h3 class="mt-4 text-lg font-semibold">{s.title}</h3>
+            <p class="mt-2">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Attorneys -->
+  {attys.length > 0 && (
+    <section class="py-16">
+      <div class="container-dr">
+        <h2 class="section-title">Meet your attorneys</h2>
+        <div class={`mx-auto mt-10 grid gap-8 sm:grid-cols-2 ${attys.length > 2 ? 'lg:grid-cols-4' : 'max-w-2xl'}`}>
+          {attys.map((a) => (
+            <div class="bg-white text-center shadow-[0_4px_14px_rgba(0,0,0,.1)]">
+              {a.photo && <img src={a.photo.src} alt={a.photo.alt || a.name} class="aspect-[4/5] w-full object-cover object-top" loading="lazy" />}
+              <div class="p-4"><h3 class="text-lg font-medium">{shortName(a)}</h3><p class="text-sm text-royal">{a.position}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Testimonials -->
+  <section class="bg-navy py-16 text-white">
+    <div class="container-dr">
+      <h2 class="text-center font-serif text-4xl text-white">What our clients say</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {TESTIMONIALS.map((t) => (
+          <figure class="rounded-2xl bg-white/5 p-6">
+            <p class="text-xl text-sky">★★★★★</p>
+            <blockquote class="mt-3 text-white/90">“{t.quote}”</blockquote>
+            <figcaption class="mt-4 font-semibold">— {t.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  {faqs.length > 0 && (
+    <section class="py-16">
+      <div class="container-dr max-w-3xl">
+        <h2 class="section-title">Common questions</h2>
+        <div class="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+          {faqs.map((f) => (
+            <details class="group py-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-navy">{f.title}<span class="text-2xl text-royal transition group-open:rotate-45">+</span></summary>
+              <p class="mt-3">{excerpt(f.body, 420)}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Final CTA -->
+  <section class="bg-royal py-16">
+    <div class="container-dr grid items-center gap-10 lg:grid-cols-2">
+      <div class="text-white">
+        <h2 class="font-serif text-4xl text-white md:text-5xl">{l.ctaTitle}</h2>
+        <p class="mt-4 text-lg text-white/90">We listen. We understand. We act. Give us a call or send a message today, and let’s start shaping your tomorrow, together.</p>
+        <a href={SITE.phoneHref} class="mt-6 btn-light text-lg" data-track="call-footer">📞 {SITE.phone}</a>
+        <p class="mt-6 text-sm text-white/80">{SITE.address} · {SITE.hours}</p>
+      </div>
+      <div class="card rounded-3xl p-6 md:p-8">
+        <LeadForm source={`lp-${l.slug}-bottom`} area={l.formArea} button="Request My Case Evaluation" compact />
+      </div>
+    </div>
+  </section>
+
+  <footer slot="footer" class="bg-[#03033f] pb-24 text-white/70 md:pb-0">
+    <div class="container-dr py-8 text-xs leading-relaxed">
+      <p>{DISCLAIMER}</p>
+      <p class="mt-4 flex flex-wrap gap-4"><span>© {new Date().getFullYear()} {SITE.name}</span><a href="/privacy-policy/" class="hover:text-white">Privacy Policy</a><a href="/disclaimer/" class="hover:text-white">Disclaimer</a></p>
+    </div>
+  </footer>
+
+  <!-- sticky mobile CTA -->
+  <div slot="footer" class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 shadow-[0_-4px_12px_rgba(0,0,0,.2)] md:hidden">
+    <a href={SITE.phoneHref} class="bg-royal py-4 text-center font-semibold text-white" data-track="call-sticky">📞 Call Now</a>
+    <a href="#form" class="bg-navy py-4 text-center font-semibold text-white">Get Started ▸</a>
+  </div>
+</Base>

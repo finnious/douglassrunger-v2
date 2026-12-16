@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqCards from '../components/FaqCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { FAQS, faqsInArea } from '../lib/site';
+const area = '';
+const list = area ? faqsInArea(area) : [...FAQS].sort((a, b) => a.title.localeCompare(b.title));
+---
+<Base title="Frequently Asked Questions" description="Answers to common Frequently Asked Questions questions from the attorneys at Douglass & Runger in Bartlett and Memphis, Tennessee.">
+  <section class="bg-mist pt-14">
+    <div class="container-dr flex flex-wrap justify-center gap-3 text-sm">
+      <a href="/faq/" class="rounded-full border border-royal px-4 py-2 text-royal hover:bg-royal hover:text-white">All FAQs</a>
+      <a href="/family-law-faqs/" class="rounded-full border border-royal px-4 py-2 text-royal hover:bg-royal hover:text-white">Family Law FAQs</a>
+      <a href="/probate-faqs/" class="rounded-full border border-royal px-4 py-2 text-royal hover:bg-royal hover:text-white">Probate FAQs</a>
+      <a href="/estate-planning-faqs/" class="rounded-full border border-royal px-4 py-2 text-royal hover:bg-royal hover:text-white">Estate Planning FAQs</a>
+    </div>
+  </section>
+  <div class="bg-mist"><FaqCards faqs={list} title="Frequently Asked Questions" tag="h1" /></div>
+  <CtaBand />
+</Base>

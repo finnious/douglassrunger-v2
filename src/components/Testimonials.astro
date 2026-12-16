@@ -1,0 +1,25 @@
+---
+import { TESTIMONIALS } from '../lib/site';
+interface Props { dark?: boolean }
+const { dark = true } = Astro.props;
+---
+<section class:list={[dark ? 'bg-navy text-white' : 'bg-ivory', 'py-20']}>
+  <div class="wrap">
+    <p class="eyebrow">Client stories</p>
+    <h2 class:list={['h-section mt-3', dark && 'text-white']}>In their words</h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-[1.4fr_1fr]">
+      <figure class:list={['reveal rounded-2xl p-8 md:row-span-2 md:p-10', dark ? 'bg-white/5' : 'bg-white']}>
+        <p class="text-brass">★★★★★</p>
+        <blockquote class:list={['mt-4 font-serif text-2xl leading-snug md:text-3xl', dark ? 'text-white' : 'text-navy']}>“{TESTIMONIALS[0].quote}”</blockquote>
+        <figcaption class:list={['mt-6 font-semibold', dark ? 'text-white/80' : 'text-mute']}>— {TESTIMONIALS[0].name}</figcaption>
+      </figure>
+      {TESTIMONIALS.slice(1).map((t) => (
+        <figure class:list={['reveal rounded-2xl p-8', dark ? 'bg-white/5' : 'bg-white']}>
+          <p class="text-brass">★★★★★</p>
+          <blockquote class:list={['mt-3 text-lg', dark ? 'text-white/90' : 'text-ink']}>“{t.quote}”</blockquote>
+          <figcaption class:list={['mt-4 font-semibold', dark ? 'text-white/70' : 'text-mute']}>— {t.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

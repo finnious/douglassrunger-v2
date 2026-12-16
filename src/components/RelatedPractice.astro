@@ -1,0 +1,27 @@
+---
+import { practice, excerpt } from '../lib/site';
+interface Props { slugs: string[]; title?: string; exclude?: string }
+const { slugs, title = 'Related practice areas', exclude } = Astro.props;
+const items = slugs.filter((s) => s !== exclude).map((s) => practice(s)).filter(Boolean);
+---
+{items.length > 0 && (
+<section class="py-20">
+  <div class="wrap">
+    <p class="eyebrow">Keep exploring</p>
+    <h2 class="h-section mt-3">{title}</h2>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((p) => (
+        <a href={`/${p!.slug}/`} class="group flex items-center gap-4 rounded-2xl border border-black/5 p-3 pr-5 transition hover:border-royal/30 hover:bg-ivory">
+          <div class="h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-sand">
+            {(p!.featured?.src || p!.hero.image?.src) && <img src={p!.featured?.src || p!.hero.image?.src} alt="" class="h-full w-full object-cover" loading="lazy" />}
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-semibold leading-snug text-navy group-hover:text-royal">{p!.title}</h3>
+            <p class="mt-1 line-clamp-2 text-sm text-mute">{excerpt(p!.excerpt, 110)}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+)}

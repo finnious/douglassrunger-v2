@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import AttorneyGrid from '../components/AttorneyGrid.astro';
+import FaqCards from '../components/FaqCards.astro';
+import RelatedPractice from '../components/RelatedPractice.astro';
+import BlogCards from '../components/BlogCards.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { ALL_PRACTICE, AREAS, SITE, attorney, faq, primaryArea, practicesInArea, blogsInArea, ATTORNEY_ORDER, type PracticeArea } from '../lib/site';
+
+export function getStaticPaths() {
+  return ALL_PRACTICE.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: PracticeArea };
+const area = primaryArea(p);
+const areaInfo = AREAS[area];
+const attys = [...p.attorneys].sort((a, b) => ATTORNEY_ORDER.indexOf(a) - ATTORNEY_ORDER.indexOf(b)).map(attorney).filter(Boolean) as any[];
+const faqs = p.faqs.map(faq).filter(Boolean);
+const related = p.related.length ? p.related : practicesInArea(area).map((x) => x.slug);
+const heroParas = p.hero.paragraphs.length ? p.hero.paragraphs : [p.excerpt];
+const heroImg = p.hero.image?.src ? p.hero.image : p.featured;
+const isHub = p.area.includes('head') || ['business-law', 'elder-law'].includes(p.slug);
+const children = isHub ? practicesInArea(area).filter((x) => x.slug !== p.slug) : practicesInArea(area).filter((x) => x.slug !== p.slug).slice(0, 8);
+
+// table of contents from h2s
+const toc: { id: string; text: string }[] = [];
+const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+const body = p.body.replace(/<h2>(.*?)<\/h2>/g, (_m, inner) => {
+  const text = inner.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#8217;|&rsquo;/g, '’').trim();
+  if (!text) return '';
+  const id = slugify(text) || `s${toc.length}`;
+  toc.push({ id, text });
+  return `<h2 id="${id}">${inner}</h2>`;
+});
+const crumbs = [
+  { name: 'Home', item: '/' },
+  { name: 'Practice Areas', item: '/services/' },
+  ...(!isHub ? [{ name: areaInfo.label, item: `/${areaInfo.hub}/` }] : []),
+  { name: p.title, item: `/${p.slug}/` },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.item, Astro.site).href })),
+};
+---
+<Base title={p.seo.title || p.title} description={p.seo.description || p.excerpt} image={heroImg?.src} schema={schema}>
+  <section class="bg-ivory">
+    <div class="wrap grid items-center gap-12 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-20">
+      <div>
+        <nav class="flex flex-wrap items-center gap-2 text-[13px] text-mute" aria-label="Breadcrumb">
+          {crumbs.map((c, i) => <>{i > 0 && <span class="text-brass">/</span>}{i < crumbs.length - 1 ? <a href={c.item} class="hover:text-royal">{c.name}</a> : <span class="text-navy">{c.name}</span>}</>)}
+        </nav>
+        <h1 class="mt-6 font-serif text-5xl leading-[1.05] md:text-6xl">{p.title}</h1>
+        <div class="mt-6 space-y-4 text-lg text-mute">
+          {heroParas.slice(0, 2).map((h, i) => <p class:list={[i === 0 && 'text-xl text-ink']} set:html={h} />)}
+        </div>
+        {heroParas.length > 2 && (
+          <details class="group mt-3 text-mute">
+            <summary class="cursor-pointer list-none text-sm font-semibold text-royal group-open:hidden">Read more ↓</summary>
+            <div class="space-y-4 text-lg">{heroParas.slice(2).map((h) => <p set:html={h} />)}</div>
+          </details>
+        )}
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#consult" class="btn">Schedule a case evaluation</a>
+          <a href={SITE.phoneHref} class="btn-ghost text-navy" data-track="call-practice-hero">Call (901) 388-5805</a>
+        </div>
+      </div>
+      {heroImg?.src && (
+        <div class="relative">
+          <img src={heroImg.src} alt={heroImg.alt || p.title} class="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[0_30px_60px_-20px_rgba(11,17,69,.35)]" />
+          <div class="card absolute -bottom-6 left-6 hidden items-center gap-3 px-5 py-3 md:flex">
+            <span class="font-serif text-3xl text-navy">20+</span><span class="text-xs leading-tight text-mute">years serving<br/>Memphis families</span>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <article class="py-16 lg:py-20">
+    <div class="wrap grid gap-12 lg:grid-cols-[220px_1fr_320px]">
+      <aside class="hidden lg:block">
+        {toc.length > 1 && (
+          <nav class="sticky top-28" aria-label="On this page">
+            <p class="text-xs font-semibold uppercase tracking-[.2em] text-brass">On this page</p>
+            <ul class="mt-4 space-y-2 border-l border-sand text-sm">
+              {toc.map((t) => <li><a href={`#${t.id}`} class="-ml-px block border-l border-transparent pl-4 text-mute hover:border-royal hover:text-royal">{t.text}</a></li>)}
+            </ul>
+          </nav>
+        )}
+      </aside>
+      <div class="prose-dr min-w-0" set:html={body} />
+      <aside class="space-y-6">
+        <div id="consult" class="card scroll-mt-28 p-6 lg:sticky lg:top-28">
+          <p class="eyebrow">Talk to an attorney</p>
+          <p class="mt-3 font-serif text-2xl text-navy">Get clear answers about your {areaInfo.label.toLowerCase()} matter.</p>
+          <div class="mt-5"><LeadForm source={`practice-${p.slug}`} area={areaInfo.label} button="Request case evaluation" compact /></div>
+          <p class="mt-4 text-center text-sm text-mute">or call <a href={SITE.phoneHref} class="font-semibold text-navy">(901) 388-5805</a></p>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {children.length > 0 && (
+    <section class="border-t border-black/5 bg-white pb-6 pt-14">
+      <div class="wrap">
+        <p class="eyebrow">{areaInfo.label} services</p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          {children.map((c) => <a href={`/${c.slug}/`} class="rounded-full border border-black/10 px-4 py-2 text-sm hover:border-royal hover:text-royal">{c.title}</a>)}
+        </div>
+      </div>
+    </section>
+  )}
+  {attys.length > 0 && <AttorneyGrid attorneys={attys} title={`${areaInfo.label} attorneys`} eyebrow="Your legal team" />}
+  <FaqCards faqs={faqs} title={`${areaInfo.label} FAQs`} />
+  <RelatedPractice slugs={related.slice(0, 9)} exclude={p.slug} />
+  <BlogCards posts={blogsInArea(area, 3)} title="Related reading" />
+</Base>

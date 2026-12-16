@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { PAGES } from '../lib/site';
+const pg = PAGES['privacy-policy'];
+---
+<Base title={pg.title} description={pg.seo.description}>
+  <section class="bg-mist py-14"><div class="container-dr max-w-3xl"><h1 class="font-serif text-5xl">{pg.title}</h1></div></section>
+  <article class="py-12"><div class="container-dr prose-dr max-w-3xl" set:html={pg.body} /></article>
+</Base>

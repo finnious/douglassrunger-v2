@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogCards from '../../components/BlogCards.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { BLOG, excerpt, fmtDate, SITE } from '../../lib/site';
+export function getStaticPaths() {
+  return BLOG.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as any;
+const more = BLOG.filter((b) => b.slug !== p.slug && b.area.some((a: string) => p.area.includes(a))).slice(0, 3);
+const schema = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.date,
+  image: p.featured?.src ? new URL(p.featured.src, Astro.site).href : undefined,
+  publisher: { '@type': 'Organization', name: SITE.name },
+};
+---
+<Base title={p.seo.title || p.title} description={p.seo.description || excerpt(p.excerpt || p.body, 155)} image={p.featured?.src} schema={schema}>
+  <section class="bg-mist py-14">
+    <div class="container-dr max-w-3xl">
+      <a href="/blog/" class="text-sm text-royal hover:underline">← All blogs</a>
+      <h1 class="mt-4 font-serif text-4xl md:text-5xl">{p.title}</h1>
+      <p class="mt-3 text-sm text-gray-500">{fmtDate(p.date)}</p>
+    </div>
+  </section>
+  {p.featured?.src && <div class="container-dr max-w-3xl"><img src={p.featured.src} alt={p.featured.alt} class="-mt-6 w-full shadow-lg" /></div>}
+  <article class="py-12"><div class="container-dr prose-dr max-w-3xl" set:html={p.body} /></article>
+  <BlogCards posts={more} title="Related Blogs" />
+  <CtaBand />
+</Base>

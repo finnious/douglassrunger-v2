@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Stats from '../components/Stats.astro';
+import AreaCards from '../components/AreaCards.astro';
+import AttorneyGrid from '../components/AttorneyGrid.astro';
+import Accolades from '../components/Accolades.astro';
+import BlogCards from '../components/BlogCards.astro';
+import Testimonials from '../components/Testimonials.astro';
+import FaqCards from '../components/FaqCards.astro';
+import { ATTORNEYS_SORTED, BLOG, FAQS, SITE } from '../lib/site';
+
+const worries = [
+  { area: 'Family Law', href: '/family-law/', q: '“Will I still play a significant role in my children’s lives?”', a: 'By understanding your deepest concerns and priorities from the start, we help you craft personalized strategies that focus on what you truly value.' },
+  { area: 'Probate', href: '/probate-law/', q: '“Where do I even start?”', a: 'We provide clear, step-by-step guidance through the probate process, ensuring your loved one’s wishes are honored with the respect and attention they deserve.' },
+  { area: 'Estate Planning', href: '/estate-planning/', q: '“Will my family be protected?”', a: 'Our attorneys serve as personal representatives on probate estates and trustees on trusts — practical experience we use to design plans that protect your loved ones.' },
+  { area: 'Business Law', href: '/business-law/', q: '“Is my business protected?”', a: 'Your dream business deserves a partner who understands the stakes. We make sure your business is protected, so you can focus on your clients.' },
+];
+const featuredFaqs = ['how-quickly-can-i-get-a-divorce-in-tennessee', 'when-do-you-need-to-open-a-probate-estate-in-tennessee', 'what-is-the-difference-between-a-living-will-and-a-last-will-and-testament', 'how-is-child-support-calculated-in-tennessee', 'should-i-buy-a-will-from-legalzoom']
+  .map((s) => FAQS.find((f) => f.slug === s)).filter(Boolean);
+---
+<Base title="Douglass and Runger - Bartlett, Tennessee Attorneys" description="Douglass & Runger, PLLC is a Bartlett, Tennessee law firm serving the greater Memphis area in family law, probate, estate planning, elder law and business law.">
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-ivory">
+    <div class="wrap grid items-center gap-12 pb-20 pt-14 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-20">
+      <div>
+        <p class="eyebrow">Bartlett · Memphis · Shelby County</p>
+        <h1 class="h-display mt-6">Listen.<br />Strategize.<br /><span class="text-royal">Protect.</span></h1>
+        <p class="mt-7 max-w-xl text-xl text-mute">We’re more than just attorneys; we’re your partners in navigating life’s most pivotal moments.</p>
+        <p class="mt-4 max-w-xl text-mute">
+          Whether it’s a <a class="link" href="/divorce/">divorce</a>, <a class="link" href="/child-custody/">a child custody battle</a>, <a class="link" href="/estate-planning/">estate planning</a>, or <a class="link" href="/business-formation/">business formation</a>, our experienced <a class="link" href="/about-us/">legal team</a> provides expert advice and unwavering support every step of the way.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="/contact/" class="btn">Contact Us For Your Case Evaluation</a>
+          <a href={SITE.phoneHref} class="btn-ghost text-navy" data-track="call-hero">Call (901) 388-5805</a>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-[520px]">
+        <div class="aspect-[4/5] overflow-hidden rounded-[2rem] bg-sand">
+          <img src="/wp-content/uploads/2025/02/242.png" onerror="this.onerror=null;this.src='/wp-content/uploads/2025/02/242-300x300.png'" alt="family standing in a field at twilight" class="h-full w-full object-cover" />
+        </div>
+        <div class="card absolute -left-6 bottom-10 flex items-center gap-4 p-4 pr-6 md:-left-12">
+          <img src="/wp-content/uploads/2023/12/clients.jpg" alt="" class="h-11 w-auto" />
+          <div><p class="font-serif text-2xl leading-none text-navy">1,000+</p><p class="text-xs text-mute">Satisfied clients</p></div>
+        </div>
+        <div class="card absolute -right-4 -top-6 p-3 md:-right-8">
+          <img src="/wp-content/uploads/2025/03/2025-Quality-business-awards-logo.png" alt="2025 Quality business awards logo" class="h-24 w-auto" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Accolades />
+
+  <!-- Practice areas -->
+  <section class="py-20">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div><p class="eyebrow">Practice areas</p><h2 class="h-section mt-3">How we help families and businesses</h2></div>
+        <a href="/services/" class="link">View all services →</a>
+      </div>
+      <div class="mt-10"><AreaCards /></div>
+    </div>
+  </section>
+
+  <!-- Difference -->
+  <section class="bg-navy py-20 text-white">
+    <div class="wrap grid gap-14 lg:grid-cols-[1fr_1.2fr]">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow">What makes us different?</p>
+        <h2 class="h-section mt-4 text-white">Behind every legal matter is a deeply personal story.</h2>
+        <p class="mt-6 text-white/75">Our commitment to truly understanding the challenges our clients face is what sets us apart. When clients come to us, they aren’t looking for accolades—they want <strong class="text-white">reassurance, guidance, and a clear path forward.</strong></p>
+        <p class="mt-4 text-white/75">At Douglass &amp; Runger we go beyond solving legal problems; we take the time to listen, strategize, and provide compassionate support. Our goal isn’t just to resolve cases—it’s to help our clients <strong class="text-white">move forward with confidence and peace of mind</strong>.</p>
+      </div>
+      <div class="space-y-4">
+        {worries.map((w) => (
+          <a href={w.href} class="reveal group block rounded-2xl border border-white/10 p-7 transition hover:border-white/30 hover:bg-white/5">
+            <p class="text-xs font-semibold uppercase tracking-[.2em] text-brass">{w.area}</p>
+            <p class="mt-3 font-serif text-2xl text-white md:text-3xl">{w.q}</p>
+            <p class="mt-3 text-white/70">{w.a}</p>
+            <span class="mt-4 inline-block text-sm font-semibold text-sky">Find out more <span class="inline-block transition group-hover:translate-x-1">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Stats />
+  <AttorneyGrid attorneys={ATTORNEYS_SORTED} title="Meet the people in your corner" bg="bg-ivory" />
+  <Testimonials />
+
+  <section class="py-20">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">Our commitment to you</p>
+        <h2 class="h-section mt-4">We listen. We understand. We act.</h2>
+        <p class="mt-5 text-lg text-mute">Your journey to a better life is our mission. When you work with us, you partner with a team committed to making your life easier and your future brighter.</p>
+        <a href="/about-us/" class="btn mt-8">Read more about us</a>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <img src="/wp-content/uploads/2025/03/African-American-father-with-child.jpg" alt="father with child" class="aspect-[3/4] w-full rounded-2xl object-cover" loading="lazy" />
+        <img src="/wp-content/uploads/2026/02/couple-dancing-in-the-kitchen-scaled.jpg" alt="couple dancing in their kitchen" class="mt-10 aspect-[3/4] w-full rounded-2xl object-cover" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <FaqCards faqs={featuredFaqs} title="Questions we hear every day" />
+  <BlogCards posts={BLOG.slice(0, 3)} />
+</Base>

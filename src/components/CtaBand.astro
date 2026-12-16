@@ -1,0 +1,14 @@
+---
+// v2: the site-wide footer carries the closing CTA; this stays as an optional inline band.
+import { SITE } from '../lib/site';
+interface Props { show?: boolean }
+const { show = false } = Astro.props;
+---
+{show && (
+<section class="bg-royal py-10 text-white">
+  <div class="wrap flex flex-wrap items-center justify-between gap-4">
+    <p class="font-serif text-3xl text-white">In need of immediate legal assistance?</p>
+    <a href={SITE.phoneHref} class="btn-light">Call (901) 388-5805</a>
+  </div>
+</section>
+)}

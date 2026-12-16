@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import FaqCards from '../../components/FaqCards.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { FAQS, AREAS, faqsInArea, excerpt } from '../../lib/site';
+export function getStaticPaths() {
+  return FAQS.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+const { f } = Astro.props as any;
+const area = f.area.find((a: string) => a in AREAS);
+const more = area ? faqsInArea(area).filter((x) => x.slug !== f.slug).slice(0, 6) : [];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: [{ '@type': 'Question', name: f.title, acceptedAnswer: { '@type': 'Answer', text: excerpt(f.body, 600) } }],
+};
+---
+<Base title={f.seo.title || f.title} description={f.seo.description || excerpt(f.body, 155)} schema={schema}>
+  <section class="bg-mist py-14">
+    <div class="container-dr max-w-3xl">
+      <a href={area ? AREAS[area as keyof typeof AREAS].faq || '/faq/' : '/faq/'} class="text-sm text-royal hover:underline">← Back to FAQs</a>
+      <h1 class="mt-4 font-serif text-4xl md:text-5xl">{f.title}</h1>
+    </div>
+  </section>
+  <article class="py-14"><div class="container-dr prose-dr max-w-3xl" set:html={f.body} /></article>
+  <FaqCards faqs={more} title="More FAQs" />
+  <CtaBand />
+</Base>

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "douglassrunger-v2",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+  // Optional secrets (wrangler secret put ...):
+  //   LEAD_WEBHOOK_URL  - where form submissions are POSTed as JSON (Zapier, Make, Lawmatics, Clio Grow, etc.)
+}

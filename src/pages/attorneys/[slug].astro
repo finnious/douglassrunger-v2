@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import FaqCards from '../../components/FaqCards.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { ATTORNEYS, practicesForAttorney, faq, excerpt, SITE } from '../../lib/site';
+export function getStaticPaths() {
+  return ATTORNEYS.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props as any;
+const pas = practicesForAttorney(a.slug);
+const faqs = a.faqs.map(faq).filter(Boolean);
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Person', name: a.name, jobTitle: a.position,
+  worksFor: { '@type': 'LegalService', name: SITE.name }, image: a.photo?.src ? new URL(a.photo.src, Astro.site).href : undefined,
+};
+---
+<Base title={a.seo.title || a.name} description={a.seo.description || excerpt(a.bio, 155)} image={a.photo?.src} schema={schema}>
+  <section class="bg-mist py-14">
+    <div class="container-dr grid gap-10 md:grid-cols-[1fr_340px]">
+      <div>
+        <h1 class="font-serif text-4xl md:text-5xl">{a.name}</h1>
+        <h2 class="mt-2 text-xl font-normal text-royal">{a.position}</h2>
+        <div class="prose-dr mt-8" set:html={a.bio} />
+        <a href={SITE.phoneHref} class="btn mt-8">Call us: (901) - 388 - 5805</a>
+      </div>
+      <aside class="space-y-6">
+        {a.photo && <img src={a.photo.src} alt={a.photo.alt || a.name} class="w-full rounded-[2rem] shadow-lg" />}
+        {a.sidebar.map((s: any) => (
+          <div class="card p-5">
+            <h3 class="mb-2 font-serif text-xl">{s.heading}</h3>
+            <ul class="list-disc space-y-1 pl-5 text-sm">{s.items.map((i: string) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </aside>
+    </div>
+  </section>
+  {pas.length > 0 && (
+    <section class="py-14">
+      <div class="container-dr">
+        <h2 class="section-title mb-8">Practice Areas by {a.name.split(' ')[0]}</h2>
+        <div class="flex flex-wrap justify-center gap-3">
+          {pas.map((p) => <a href={`/${p.slug}/`} class="rounded-full border border-royal px-4 py-2 text-sm text-royal hover:bg-royal hover:text-white">{p.title}</a>)}
+        </div>
+      </div>
+    </section>
+  )}
+  <FaqCards faqs={faqs} title={`FAQs by ${a.name.split(' ')[0]}`} />
+  <CtaBand />
+</Base>

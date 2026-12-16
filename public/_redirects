@@ -1,0 +1,17 @@
+# Legacy WordPress URLs -> new pages
+/practice-areas/                 /services/            301
+/sub-area/family-law/            /family-law/          301
+/sub-area/probate-law/           /probate-law/         301
+/sub-area/estate-planning/       /estate-planning/     301
+/sub-area/elder-law/             /elder-law/           301
+/sub-area/medicaid-planning/     /medicaid-planning/   301
+/faq-sub/family-law/             /family-law-faqs/     301
+/faq-sub/probate/                /probate-faqs/        301
+/faq-sub/estate-planning/        /estate-planning-faqs/ 301
+/team/                           /about-us/            301
+/cases-blog/                     /faq/                 301
+/business-start-up-formation/    /memphis-start-up-business-attorneys/ 301
+/cases-blog/estate-planning-mission-values/  /estate-planning/  301
+/cases-blog/curtis-a-runger-discusses-the-probate-process/  /probate-law/  301
+/cases-blog/probate-process/     /probate-law/         301
+/404-error-page/                 /                     301

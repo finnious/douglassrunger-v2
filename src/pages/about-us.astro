@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import AttorneyGrid from '../components/AttorneyGrid.astro';
+import Stats from '../components/Stats.astro';
+import Accolades from '../components/Accolades.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { ATTORNEYS_SORTED, STAFF_SORTED, PAGES } from '../lib/site';
+const mission = PAGES['family-law-mission-values'];
+---
+<Base title="About Douglass & Runger - Bartlett, Tennessee Law Firm" description="Meet the attorneys and staff of Douglass & Runger, PLLC — a Bartlett, Tennessee law firm serving the greater Memphis area.">
+  <section class="bg-navy py-16 text-center">
+    <div class="container-dr">
+      <h1 class="font-serif text-4xl text-white md:text-5xl">About Douglass &amp; Runger - Bartlett, Tennessee Law Firm</h1>
+      <p class="mx-auto mt-6 max-w-3xl text-lg text-white/85">We listen. We understand. We act. Your journey to a better life is our mission. When you work with us, you partner with a team committed to making your life easier and your future brighter.</p>
+    </div>
+  </section>
+  <AttorneyGrid attorneys={ATTORNEYS_SORTED} title="Attorneys" tag="h2" />
+  <Stats />
+  <section class="py-16">
+    <div class="container-dr">
+      <h2 class="section-title mb-10">Staff</h2>
+      <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {STAFF_SORTED.map((t) => (
+          <a href={`/team/${t.slug}/`} class="group block card overflow-hidden">
+            <div class="aspect-[4/5] overflow-hidden bg-mist">
+              {t.photo && <img src={t.photo.src} alt={t.photo.alt || t.name} class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" loading="lazy" />}
+            </div>
+            <div class="p-4 text-center">
+              <h3 class="text-lg font-medium">{t.name}</h3>
+              <p class="text-sm text-royal">{t.positions.filter((x) => x !== 'Staff' && x !== 'New').join(', ')}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  {mission?.body && (
+    <section class="bg-mist py-12"><div class="container-dr prose-dr max-w-3xl text-center" set:html={mission.body} /></section>
+  )}
+  <Accolades />
+  <CtaBand />
+</Base>

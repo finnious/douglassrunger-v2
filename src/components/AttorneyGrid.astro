@@ -1,0 +1,24 @@
+---
+import { shortName, type Attorney } from '../lib/site';
+interface Props { attorneys: Attorney[]; title?: string; tag?: 'h1' | 'h2'; eyebrow?: string; bg?: string }
+const { attorneys, title = 'Attorneys', tag: Tag = 'h2', eyebrow = 'Our attorneys', bg = 'bg-white' } = Astro.props;
+---
+<section class:list={[bg, 'py-20']}>
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div><p class="eyebrow">{eyebrow}</p><Tag class="h-section mt-3">{title}</Tag></div>
+      <a href="/attorneys/" class="link">Meet the full team →</a>
+    </div>
+    <div class="mt-10 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
+      {attorneys.map((a) => (
+        <a href={`/attorneys/${a.slug}/`} class="reveal group block">
+          <div class="aspect-[4/5] overflow-hidden rounded-2xl bg-sand">
+            {a.photo && <img src={a.photo.src} alt={a.photo.alt || a.name} class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" loading="lazy" />}
+          </div>
+          <h3 class="mt-4 font-serif text-2xl group-hover:text-royal">{shortName(a)}</h3>
+          <p class="text-sm text-mute">{a.position}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

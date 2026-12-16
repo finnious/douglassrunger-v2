@@ -1,0 +1,27 @@
+---
+import { excerpt, fmtDate } from '../lib/site';
+interface Props { posts: any[]; title?: string; more?: boolean }
+const { posts, title = 'Insights & firm news', more = true } = Astro.props;
+---
+{posts.length > 0 && (
+<section class="py-20">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div><p class="eyebrow">From the blog</p><h2 class="h-section mt-3">{title}</h2></div>
+      {more && <a href="/blog/" class="link">All articles →</a>}
+    </div>
+    <div class="mt-10 grid gap-8 md:grid-cols-3">
+      {posts.map((p) => (
+        <a href={`/blog/${p.slug}/`} class="reveal group flex flex-col">
+          <div class="aspect-[3/2] overflow-hidden rounded-2xl bg-sand">
+            {p.featured?.src && <img src={p.featured.src} alt={p.featured.alt} class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" />}
+          </div>
+          <p class="mt-4 text-xs uppercase tracking-wider text-mute">{fmtDate(p.date)}</p>
+          <h3 class="mt-2 font-serif text-2xl leading-snug group-hover:text-royal">{p.title}</h3>
+          {p.excerpt && <p class="mt-2 line-clamp-2 text-[15px] text-mute">{excerpt(p.excerpt, 160)}</p>}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+)}

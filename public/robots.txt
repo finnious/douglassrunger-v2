@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /lp/
+Disallow: /api/
+Allow: /
+
+Sitemap: https://www.douglassrunger.com/sitemap-index.xml

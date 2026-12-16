@@ -1,0 +1,23 @@
+---
+import { practice, excerpt } from '../lib/site';
+const cards = [
+  { slug: 'family-law', label: 'Family Law', img: '/wp-content/uploads/2025/06/two-people-arguing.jpg', blurb: 'Divorce, custody, support, adoption and protective orders — handled with compassion and a clear strategy.' },
+  { slug: 'probate-law', label: 'Probate Law', img: '/wp-content/uploads/2025/03/69.png', blurb: 'Clear, step-by-step guidance through probate, so your loved one’s wishes are honored.' },
+  { slug: 'estate-planning', label: 'Estate Planning', img: '/wp-content/uploads/2026/01/Mixed-Race-couple-looking-at-documents.jpg', blurb: 'Wills, trusts and powers of attorney that protect the people you love.' },
+  { slug: 'elder-law', label: 'Elder Law', img: '/wp-content/uploads/2023/12/36.png', blurb: 'Medicaid planning, long-term care and veterans benefits for seniors and their families.' },
+  { slug: 'business-law', label: 'Business Law', img: '/wp-content/uploads/2025/03/hiveboxx-PoYLhkIhIic-unsplash-scaled.jpg', blurb: 'Formation, contracts, succession and disputes — counsel for every stage of your business.' },
+];
+---
+<div class="grid gap-5 md:grid-cols-6">
+  {cards.map((c, i) => (
+    <a href={`/${c.slug}/`} class:list={['reveal group relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-2xl bg-navy p-7 text-white', i < 2 ? 'md:col-span-3 md:min-h-[380px]' : 'md:col-span-2']}>
+      <img src={c.img} alt="" class="absolute inset-0 h-full w-full object-cover opacity-45 transition duration-700 group-hover:scale-105 group-hover:opacity-35" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent"></div>
+      <div class="relative">
+        <h3 class="font-serif text-3xl text-white">{c.label}</h3>
+        <p class="mt-2 max-w-md text-[15px] text-white/80">{c.blurb}</p>
+        <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sky">Explore {c.label.toLowerCase()} <span class="transition group-hover:translate-x-1">→</span></span>
+      </div>
+    </a>
+  ))}
+</div>

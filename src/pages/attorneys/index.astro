@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import AttorneyGrid from '../../components/AttorneyGrid.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { ATTORNEYS_SORTED } from '../../lib/site';
+---
+<Base title="Attorneys" description="Meet the family law, probate, estate planning and business law attorneys at Douglass & Runger in Bartlett, Tennessee.">
+  <AttorneyGrid attorneys={ATTORNEYS_SORTED} title="Attorneys" tag="h1" />
+  <CtaBand />
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { TEAM, excerpt } from '../../lib/site';
+export function getStaticPaths() {
+  return TEAM.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as any;
+const pos = t.positions.filter((x: string) => x !== 'Staff' && x !== 'New').join(', ');
+---
+<Base title={t.name} description={excerpt(t.bio, 155)} image={t.photo?.src}>
+  <section class="bg-mist py-14">
+    <div class="container-dr grid gap-10 md:grid-cols-[1fr_340px]">
+      <div>
+        <h1 class="font-serif text-4xl md:text-5xl">{t.name}</h1>
+        {pos && <h2 class="mt-2 text-xl font-normal text-royal">{pos}</h2>}
+        <div class="prose-dr mt-8" set:html={t.bio} />
+        <a href="/about-us/" class="mt-8 inline-block font-medium text-royal hover:underline">← Back to our team</a>
+      </div>
+      {t.photo && <img src={t.photo.src} alt={t.photo.alt || t.name} class="w-full self-start rounded-[2rem] shadow-lg" />}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

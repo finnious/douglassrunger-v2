@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Stats from '../components/Stats.astro';
+import LeadForm from '../components/LeadForm.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../lib/site';
+---
+<Base title="Contact us" description="Contact Douglass & Runger in Bartlett, TN at (901) 388-5805 or send us a message to schedule your case evaluation.">
+  <section class="bg-mist py-16">
+    <div class="container-dr grid gap-12 md:grid-cols-2">
+      <div>
+        <h1 class="font-serif text-5xl">Contact Us</h1>
+        <p class="mt-6 text-lg">We’d love to help you with your legal situation and guide you through the decisions ahead so the process feels clear, manageable, and properly handled from start to finish.</p>
+        <p class="mt-4 text-lg">Our firm focuses on:</p>
+        <ul class="mt-2 list-disc pl-6 text-lg">
+          <li>Family Law</li><li>Probate &amp; Estate Administration</li><li>Estate Planning</li>
+        </ul>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          <div>
+            <h4 class="text-lg font-semibold text-navy">Get In Touch</h4>
+            <ul class="mt-2 space-y-1"><li><a href={SITE.phoneHref} class="text-royal">901-388-5805</a></li><li><a href={`mailto:${SITE.email}`} class="text-royal">{SITE.email}</a></li></ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold text-navy">Hours</h4>
+            <ul class="mt-2"><li>{SITE.hours}</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="card rounded-3xl p-8">
+        <p class="mb-6">Complete the form below for help with your <a href="/family-law/" class="text-royal underline">family law</a>, <a href="/probate-law/" class="text-royal underline">probate</a>, or <a href="/estate-planning/" class="text-royal underline">estate planning</a> matter. A member of our team will follow up with you shortly.</p>
+        <LeadForm source="contact-page" />
+      </div>
+    </div>
+  </section>
+  <Stats />
+  <section class="py-16">
+    <div class="container-dr grid items-center gap-10 md:grid-cols-2">
+      <div>
+        <h2 class="font-serif text-4xl">Visit Us</h2>
+        <ul class="mt-4 space-y-1 text-lg"><li>{SITE.address}</li><li>Call: <a href={SITE.phoneHref} class="text-royal">901-388-5805</a></li></ul>
+        <p class="mt-6">Ready to take the first step towards a brighter future?</p>
+        <p class="mt-2">At Douglass &amp; Runger, we’re here to guide you through your legal journey with expertise and care.</p>
+        <p class="mt-2">Give us a call or send a message today, and let’s start shaping your tomorrow, together.</p>
+        <a href={SITE.mapUrl} target="_blank" rel="noopener" class="btn mt-6">Plan your trip</a>
+      </div>
+      <iframe title="Map to Douglass & Runger" class="h-[380px] w-full border-0 shadow-lg" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=2865%20Summer%20Oaks%20Dr%2C%20Bartlett%2C%20TN&z=15&output=embed"></iframe>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

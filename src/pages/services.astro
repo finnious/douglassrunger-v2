@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Stats from '../components/Stats.astro';
+import AreaCards from '../components/AreaCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { practicesInArea, AREAS } from '../lib/site';
+const groups = (['family-law', 'probate-law', 'estate-planning', 'business-law', 'elder-law'] as const).map((k) => ({ k, info: AREAS[k], items: practicesInArea(k) }));
+---
+<Base title="Practice Areas" description="Family law, probate, estate planning, elder law and business law services from Douglass & Runger in Bartlett and Memphis, Tennessee.">
+  <section class="bg-mist py-16">
+    <div class="container-dr text-center">
+      <h1 class="section-title">Practice Areas</h1>
+      <p class="mx-auto mt-6 max-w-3xl text-lg">At Douglass &amp; Runger, we’re not just lawyers; we’re your partners in navigating the complexities of law. From family matters and estate planning to probate law and beyond, our expertise covers a broad spectrum.</p>
+      <p class="mx-auto mt-4 max-w-3xl text-lg">Dive into the topics below and see how we can transform your legal challenges into solutions.</p>
+    </div>
+  </section>
+  <Stats />
+  <section class="py-16"><div class="container-dr"><AreaCards /></div></section>
+  <section class="pb-16">
+    <div class="container-dr grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {groups.map((g) => (
+        <div class="card p-6">
+          <h2 class="font-serif text-2xl"><a href={`/${g.info.hub}/`} class="hover:text-royal">{g.info.label}</a></h2>
+          <ul class="mt-4 space-y-2 text-sm">{g.items.map((p) => <li><a href={`/${p.slug}/`} class="text-royal hover:underline">{p.title}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="bg-navy py-16 text-white">
+    <div class="container-dr grid items-center gap-10 md:grid-cols-[1fr_220px]">
+      <div>
+        <h2 class="font-serif text-4xl text-white">LAW FIRM 500</h2>
+        <h3 class="mt-1 text-xl text-white/90">2023 WINNER</h3>
+        <p class="mt-4 text-white/85">We are proud to announce that Douglass &amp; Runger, PLLC has been honored by Law Firm 500 as the 14th fastest-growing law firm in the U.S.A for 2023.</p>
+        <p class="mt-3 text-white/85">This prestigious accolade is a testament to our unwavering commitment to our clients in the domains of family law, probate, and estate planning over the past three years.</p>
+        <p class="mt-3 text-white/85">In 2021, we made the bold decision to completely revamp our practice, recognizing that the methods that served our clients in the past needed to evolve. While these changes were accompanied by a myriad of emotions and significant investments, the outcome has been nothing short of remarkable, marked by immense growth and an enhanced capacity to serve our clients.</p>
+        <a href="/blog/fastest-growing-law-firm-2023/" class="btn-outline mt-6">Read more</a>
+      </div>
+      <img src="/wp-content/uploads/2023/12/2023_lf500_winner_seal_sized-227x300-1.webp" alt="douglass runger 2023 law firm 500 winner logo, fastest growing law firm" class="mx-auto h-56 w-auto" loading="lazy" />
+    </div>
+  </section>
+  <CtaBand />
+</Base>

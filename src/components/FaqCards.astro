@@ -1,0 +1,29 @@
+---
+import { excerpt } from '../lib/site';
+interface Props { faqs: any[]; title?: string; tag?: 'h1'|'h2'; eyebrow?: string; bg?: string }
+const { faqs, title = 'Frequently asked questions', tag: Tag = 'h2', eyebrow = 'FAQs', bg = 'bg-ivory' } = Astro.props;
+---
+{faqs.length > 0 && (
+<section class:list={[bg, 'py-20']}>
+  <div class="wrap grid gap-10 lg:grid-cols-[1fr_2fr]">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <p class="eyebrow">{eyebrow}</p>
+      <Tag class="h-section mt-3">{title}</Tag>
+      <p class="mt-4 text-mute">Straight answers from our attorneys to the questions clients ask most.</p>
+      <a href="/contact/" class="btn mt-6">Ask us your question</a>
+    </div>
+    <div class="divide-y divide-black/10 border-y border-black/10">
+      {faqs.map((f) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-semibold text-navy">
+            {f.title}
+            <span class="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-brass text-brass transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-mute">{excerpt(f.body || f.excerpt, 360)}</p>
+          <a href={`/cases-blog/${f.slug}/`} class="link mt-3 inline-block text-sm">Read the full answer →</a>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+)}

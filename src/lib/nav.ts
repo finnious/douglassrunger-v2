@@ -1,0 +1,96 @@
+export type NavItem = { label: string; href?: string; children?: NavItem[] };
+
+export const NAV: NavItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about-us/', children: [{ label: 'Attorneys', href: '/attorneys/' }] },
+  {
+    label: 'Practice Areas',
+    href: '/services/',
+    children: [
+      {
+        label: 'Estate Planning',
+        href: '/estate-planning/',
+        children: [
+          { label: 'FAQs', href: '/estate-planning-faqs/' },
+          { label: 'Durable Power of Attorney', href: '/durable-power-of-attorney/' },
+          { label: 'Estate Planning for Business Owners', href: '/estate-planning-for-business-owners/' },
+          { label: 'Guardianships', href: '/guardianships/' },
+          { label: 'Irrevocable Living Trusts', href: '/memphis-irrevocable-trusts-attorneys/' },
+          { label: 'Living Wills', href: '/living-wills/' },
+          { label: 'Revocable Living Trusts', href: '/revocable-living-trusts/' },
+          { label: 'Special Needs Trust', href: '/memphis-special-needs-trusts-lawyers/' },
+          { label: 'Will Preparation', href: '/will-preparation/' },
+        ],
+      },
+      {
+        label: 'Family Law',
+        href: '/family-law/',
+        children: [
+          { label: 'FAQs', href: '/family-law-faqs/' },
+          { label: 'Alimony', href: '/alimony/' },
+          { label: 'Child Adoption', href: '/adoptions/' },
+          { label: 'Child Custody', href: '/child-custody/' },
+          { label: 'Child Support', href: '/child-support/' },
+          { label: 'Child Support Modification', href: '/child-support-modification/' },
+          { label: 'Child Visitation', href: '/visitation/' },
+          { label: 'Contempt Matters', href: '/contempt-matters/' },
+          { label: 'Divorce', href: '/divorce/' },
+          { label: 'Divorce for Business Owners', href: '/memphis-divorce-for-business-owners-lawyers/' },
+          { label: 'Divorce Mediation', href: '/mediation-adr/' },
+          { label: 'Military Divorce', href: '/military-divorce/' },
+          { label: 'Orders of Protection', href: '/orders-of-protection/' },
+          { label: 'Paternity Suit', href: '/paternity-suits/' },
+          { label: 'Prenup Agreements', href: '/prenuptial-agreements/' },
+        ],
+      },
+      {
+        label: 'Probate Law',
+        href: '/probate-law/',
+        children: [
+          { label: 'FAQs', href: '/probate-faqs/' },
+          { label: 'Conservatorships', href: '/conservatorships/' },
+          { label: 'Intestate Estate Administration', href: '/intestate-estate-administration/' },
+          { label: 'Probating A Will', href: '/probate-of-wills/' },
+          { label: 'Trust Administration', href: '/trust-administration/' },
+          { label: 'Trust Litigation', href: '/trust-litigation/' },
+          { label: 'Will Contests', href: '/will-contests/' },
+        ],
+      },
+      {
+        label: 'Business Law',
+        href: '/business-law/',
+        children: [
+          { label: 'Business Formation', href: '/business-formation/' },
+          { label: 'Business Succession Planning', href: '/business-succession-planning/' },
+          { label: 'Buy and Sell Agreements', href: '/buy-and-sell-agreements/' },
+          { label: 'Commercial Contract Drafting', href: '/commercial-contract-drafting/' },
+          { label: 'Corporate Dissolution', href: '/corporate-dissolution/' },
+          { label: 'Corporations', href: '/corporations/' },
+          { label: 'Limited Liability Companies', href: '/limited-liability-companies/' },
+          { label: 'Partnerships', href: '/partnerships/' },
+          { label: 'Partnership Disputes', href: '/partnership-disputes/' },
+          { label: 'Start-Up Businesses', href: '/memphis-start-up-business-attorneys/' },
+        ],
+      },
+      {
+        label: 'Elder Law',
+        href: '/elder-law/',
+        children: [
+          { label: 'Medicaid Planning', href: '/medicaid-planning/' },
+          { label: 'Veterans Benefits Planning', href: '/memphis-veterans-benefits-planning-lawyers/' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Resources',
+    children: [
+      { label: 'Blog', href: '/blog/' },
+      { label: 'FAQs', href: '/faq/' },
+      { label: 'Estate Planning FAQ', href: '/estate-planning-faqs/' },
+      { label: 'Probate FAQ', href: '/probate-faqs/' },
+      { label: 'Family Law FAQ', href: '/family-law-faqs/' },
+    ],
+  },
+  { label: 'Contact Us', href: '/contact/' },
+];

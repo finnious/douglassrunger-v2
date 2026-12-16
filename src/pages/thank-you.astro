@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+<Base title="Thank You" noindex>
+  <section class="bg-mist py-24 text-center">
+    <div class="container-dr max-w-2xl">
+      <h1 class="font-serif text-5xl">Thank You for Reaching Out</h1>
+      <p class="mt-6 text-lg">We’ve received your message, and our Intake Specialist will be in touch with you soon. We’re excited to connect and help you take the next steps toward achieving your goals.</p>
+      <p class="mt-4 text-lg">Wishing you a wonderful rest of your day!</p>
+      <p class="mt-8">Need us sooner? <a href={SITE.phoneHref} class="font-semibold text-royal">Call {SITE.phone}</a></p>
+    </div>
+  </section>
+  <script is:inline>if (window.gtag) gtag('event', 'generate_lead');</script>
+</Base>
