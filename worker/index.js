@@ -33,6 +33,13 @@ export default {
       return Response.redirect(back, 303);
     }
 
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    // keep review copies out of search engines
+    if (!url.hostname.endsWith('douglassrunger.com')) {
+      const r = new Response(res.body, res);
+      r.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return r;
+    }
+    return res;
   },
 };
